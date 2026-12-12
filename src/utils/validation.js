@@ -20,7 +20,7 @@ export const allowedHosts = (env) =>
 export function isTrusted(url, env) {
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return false;
   const host = url.hostname.toLowerCase();
-  return host === 'archive.org' || host.endsWith('.archive.org') || allowedHosts(env).includes(host);
+  return host === 'archive.org' || host.endsWith('.archive.org') || host === 'itunes.apple.com' || allowedHosts(env).includes(host);
 }
 
 export function mediaUrl(value, env) {
