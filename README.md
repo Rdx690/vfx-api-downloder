@@ -1,18 +1,17 @@
 # SOURAJITVFX DOWNLOADER API
 
 ## Supported sources
-- Internet Archive (archive.org) items with a Creative Commons / public domain licence
+- Internet Archive (archive.org) items with a Creative Commons / public domain licence (downloadable formats only when an MP3/MP4 file exists)
+- Apple iTunes Search API for song discovery metadata and short previews (not full-track downloads)
 - Direct `.mp3` / `.mp4` HTTPS links on your own hosts (`ALLOWED_HOSTS`)
 
-YouTube, Spotify, Instagram etc. are NOT supported (their terms forbid downloading).
-There is no transcoding: MP3/MP4 is served only if the source already has that file.
-Licence labels are set by uploaders; check you have permission before reusing content.
+This API does not provide every song or universal downloads. Search results depend on provider catalogs and regional availability. YouTube, Spotify and Instagram are not implemented. Do not bypass login, private-account restrictions, DRM or platform controls. There is no transcoding: MP3/MP4 is served only if the source already has that file. Check each item's licence and provider terms before reuse.
 
 ## Endpoints
 | Endpoint | Notes |
 |---|---|
 | `/api/health` | status |
-| `/api/search?q=jazz&type=song` | `type` = song / video, optional |
+| `/api/search?q=jazz&type=song` | `type` = song / video, optional; song search aggregates Internet Archive + iTunes metadata/previews |
 | `/api/info?url=MEDIA_URL` | metadata and all formats |
 | `/api/download?url=MEDIA_URL&format=mp3` | streams the file (mp3 / mp4) |
 | `...&json=1` | JSON with `download_url` instead of the stream |
