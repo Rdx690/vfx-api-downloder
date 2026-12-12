@@ -12,6 +12,7 @@ globalThis.fetch = async (u) => {
   const url = new URL(u);
   if (url.pathname.startsWith('/metadata/')) return Response.json(meta);
   if (url.pathname === '/advancedsearch.php') return Response.json({ response: { docs: [{ identifier: 'demo', downloads: 7 }] } });
+  if (url.hostname === 'itunes.apple.com') return Response.json({ resultCount: 1, results: [{ trackId: 123, trackName: 'iTunes Demo', artistName: 'iTunes Artist', previewUrl: 'https://audio.example/preview.m4a', trackTimeMillis: 180000 }] });
   if (url.pathname.includes('evil')) return new Response(null, { status: 302, headers: { location: 'https://evil.example/x' } });
   return new Response('DATA', { headers: { 'content-length': '4' } });
 };
@@ -23,8 +24,13 @@ test('health', async () => assert.equal((await call('/api/health')).status, 200)
 
 test('search', async () => {
   const body = await (await call('/api/search?q=demo')).json();
-  assert.equal(body.results[0].duration, 180);
-  assert.deepEqual(body.results[0].available_formats, ['mp3', 'mp4']);
+  assert.equal(body.results.length, 2);
+  const archive = body.results.find((x) => x.provider === 'internet_archive');
+  const itunes = body.results.find((x) => x.provider === 'itunes');
+  assert.equal(archive.duration, 180);
+  assert.deepEqual(archive.available_formats, ['mp3', 'mp4']);
+  assert.equal(itunes.preview_url, 'https://audio.example/preview.m4a');
+  assert.equal(itunes.downloadable, false);
 });
 
 test('info', async () => {
